@@ -36,7 +36,10 @@ export default defineConfig({
       // otherwise resolve the hoisted copy, which differs from this workspace's).
       {
         find: /^preact$/,
-        replacement: path.resolve(__dirname, "node_modules/preact/dist/preact.mjs"),
+        replacement: path.resolve(
+          __dirname,
+          "node_modules/preact/dist/preact.mjs",
+        ),
       },
       {
         find: /^preact\/jsx-(dev-)?runtime$/,
