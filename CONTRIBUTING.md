@@ -29,7 +29,7 @@ This project uses **npm workspaces**. Make sure you are using a version of npm t
     ```bash
     git checkout -b my-new-feature
     ```
-5.  **Edit the Code:** Make your changes. This project uses [Biome](https://biomejs.dev/) to enforce a consistent code style. Formatting and linting checks will run automatically before you commit.
+5.  **Edit the Code:** Make your changes. This project uses [Biome](https://biomejs.dev/) to enforce a consistent code style. CI runs `biome ci .` on pull requests. Local Git hooks are optional. If you use hk, `hk.pkl` enables your user-level checks. Run `pre-commit uninstall` if you previously installed the old hook.
 6.  **Run Tests:** Once you have completed your changes, run the following command to execute the tests across all workspaces. Please ensure all tests pass before submitting.
     ```bash
     npm run test --workspaces
