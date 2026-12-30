@@ -1,0 +1,18 @@
+[files]
+ignore-hidden = false
+ignore-vcs = true
+extend-exclude = [".git"]
+
+[default.extend-words]
+autodocs = "autodocs"
+Autoprefix = "Autoprefix"
+lucide = "lucide"
+preact = "preact"
+twind = "twind"
+chromaui = "chromaui"
+storybookjs = "storybookjs"
+bradlc = "bradlc"
+
+[default.extend-identifiers]
+# Hex color in .github/labels.yaml
+abd406 = "abd406"
