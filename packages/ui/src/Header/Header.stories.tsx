@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/preact-vite";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import Header from "./";
 
 const meta: Meta<typeof Header> = {
@@ -7,4 +7,4 @@ const meta: Meta<typeof Header> = {
 
 export default meta;
 
-export const Basic: StoryObj<typeof Header> = {};
+export const Basic: StoryObj<typeof Header> = { args: { active: "" } };

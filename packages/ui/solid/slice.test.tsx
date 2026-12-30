@@ -2,8 +2,8 @@ import { setup } from "@twind/core";
 import config from "../twind.config";
 import { render, cleanup } from "@solidjs/testing-library";
 import { afterEach, expect, test } from "vitest";
-import { LoginForm } from "./LoginForm";
-import Header from "./Header";
+import { LoginForm } from "../src/LoginForm";
+import Header from "../src/Header";
 
 setup(config);
 afterEach(cleanup);

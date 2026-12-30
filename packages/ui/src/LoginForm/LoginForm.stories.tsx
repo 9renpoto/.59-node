@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/preact";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { LoginForm } from "./LoginForm";
 
 const meta = {

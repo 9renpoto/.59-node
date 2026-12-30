@@ -1,12 +1,11 @@
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import type { StorybookConfig } from "@storybook/preact-vite";
-import { mergeConfig } from "vite";
+import type { StorybookConfig } from "storybook-solidjs-vite";
 
 const require = createRequire(import.meta.url);
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  stories: ["../src/**/*.stories.@(ts|tsx)", "../solid/*.stories.tsx"],
 
   addons: [
     getAbsolutePath("@storybook/addon-links"),
@@ -15,33 +14,8 @@ const config: StorybookConfig = {
   ],
 
   framework: {
-    name: getAbsolutePath("@storybook/preact-vite"),
-    options: {},
-  },
-
-  async viteFinal(config, _options) {
-    const dedupe = Array.from(
-      new Set([...(config.resolve?.dedupe ?? []), "preact", "preact/hooks"]),
-    );
-
-    const optimizeDepsInclude = Array.from(
-      new Set([
-        ...(config.optimizeDeps?.include ?? []),
-        "preact",
-        "preact/hooks",
-      ]),
-    );
-
-    return mergeConfig(config, {
-      resolve: {
-        ...config.resolve,
-        dedupe,
-      },
-      optimizeDeps: {
-        ...config.optimizeDeps,
-        include: optimizeDepsInclude,
-      },
-    });
+    name: "storybook-solidjs-vite",
+    options: { docgen: false },
   },
 };
 

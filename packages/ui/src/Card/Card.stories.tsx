@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/preact-vite";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import type { CardProps } from "./";
 import Card from "./";
 

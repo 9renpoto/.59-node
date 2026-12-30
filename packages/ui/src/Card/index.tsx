@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import { For } from "solid-js";
 
 export interface CardProps {
   title: string;
@@ -12,7 +12,7 @@ export interface CardProps {
   readingTime: number;
 }
 
-export default function Card(props: CardProps): JSX.Element {
+export default function Card(props: CardProps) {
   return (
     <div class="rounded-lg border border-gray-200 bg-white shadow-md overflow-hidden">
       {props.coverImage && (
@@ -44,14 +44,16 @@ export default function Card(props: CardProps): JSX.Element {
           <a href="/">{props.title}</a>
         </h3>
         <div class="flex flex-wrap mb-4">
-          {props.tags.map((tag) => (
-            <a
-              href="/"
-              class="text-xs text-gray-600 hover:text-black mr-2 mb-2 px-2 py-1 border border-gray-200 rounded-md"
-            >
-              #{tag}
-            </a>
-          ))}
+          <For each={props.tags}>
+            {(tag) => (
+              <a
+                href="/"
+                class="text-xs text-gray-600 hover:text-black mr-2 mb-2 px-2 py-1 border border-gray-200 rounded-md"
+              >
+                #{tag}
+              </a>
+            )}
+          </For>
         </div>
         <div class="flex items-center text-sm text-gray-500">
           <div class="flex items-center mr-6">

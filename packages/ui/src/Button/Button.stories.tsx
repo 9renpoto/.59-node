@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/preact-vite";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import Button from "./";
 
 const meta: Meta<typeof Button> = {
