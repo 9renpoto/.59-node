@@ -1,6 +1,6 @@
 ---
 import Footer from "@app/ui/Footer";
-import Header from "@app/ui/Header";
+import Header from "@app/ui/solid/Header";
 import TwindSetup from "../components/TwindSetup.astro";
 
 interface Props {
@@ -22,7 +22,7 @@ const { title } = Astro.props;
     <TwindSetup />
   </head>
   <body class="bg-gray-100">
-    <Header active="Home" />
+    <Header client:load active="Home" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
         <aside class="lg:col-span-3 py-6">
