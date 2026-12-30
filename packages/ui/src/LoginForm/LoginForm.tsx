@@ -1,7 +1,6 @@
 import { tw } from "@twind/core";
-import type { FunctionComponent } from "preact";
 
-export const LoginForm: FunctionComponent = () => {
+export const LoginForm = () => {
   return (
     <div class={tw("bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4")}>
       <div class={tw("mb-4")}>

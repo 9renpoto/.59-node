@@ -1,13 +1,15 @@
-import { Citrus, Menu, X } from "lucide-preact";
-import { useState } from "preact/hooks";
+import "./Header.css";
+import Citrus from "@lucide/solid/icons/citrus";
+import Menu from "@lucide/solid/icons/menu";
+import X from "@lucide/solid/icons/x";
+import { createSignal } from "solid-js";
 
 type Props = {
   active: string;
 };
 
-export default function Header({ active }: Props) {
-  const [isOpen, setIsOpen] = useState(false);
-  const menus = [{ name: "Home", href: "/" }];
+export default function Header(props: Props) {
+  const [isOpen, setIsOpen] = createSignal(false);
 
   return (
     <header class="bg-white w-full py-4 px-6 md:px-8 flex flex-col md:flex-row gap-4 shadow-md sticky top-0 z-50">
@@ -19,27 +21,31 @@ export default function Header({ active }: Props) {
         <div class="md:hidden">
           <button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen() ? "true" : "false"}
+            onClick={() => setIsOpen(!isOpen())}
             class="text-gray-500 hover:text-gray-700"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen() ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
-      <nav class={`md:flex items-center gap-6 ${isOpen ? "block" : "hidden"}`}>
+      <nav
+        class="md:flex items-center gap-6"
+        data-menu-open={isOpen() ? "true" : "false"}
+      >
         <ul class="flex flex-col md:flex-row items-center gap-6">
-          {menus.map((menu) => (
-            <li key={menu.name}>
-              <a
-                href={menu.href}
-                class={`text-gray-500 hover:text-gray-700 py-1 border-gray-500 ${
-                  active === menu.name ? "font-bold border-b-2" : ""
-                }`}
-              >
-                {menu.name}
-              </a>
-            </li>
-          ))}
+          <li>
+            <a
+              href="/"
+              class={[
+                "text-gray-500 hover:text-gray-700 py-1 border-gray-500",
+                props.active === "Home" && "font-bold border-b-2",
+              ]}
+            >
+              Home
+            </a>
+          </li>
         </ul>
         <div class="flex items-center mt-4 md:mt-0">
           <a

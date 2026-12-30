@@ -14,6 +14,4 @@ export default defineConfig({
       },
     },
   },
-  // Preflight is enabled to fix a Storybook test error.
-  preflight: true,
 });

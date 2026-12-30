@@ -6,7 +6,7 @@ export default defineConfig({
   settings: solid.settings,
   overrides: [
     {
-      files: ["packages/ui/solid/**/*.tsx"],
+      files: ["packages/ui/{src,solid}/**/*.tsx"],
       rules: solid.rules,
     },
   ],

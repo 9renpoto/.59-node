@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/preact-vite";
+import type { Preview } from "storybook-solidjs-vite";
 import { install } from "@twind/core";
 import config from "../twind.config";
 
