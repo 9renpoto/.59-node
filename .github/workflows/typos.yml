@@ -1,0 +1,8 @@
+name: Check spelling
+on:
+  pull_request:
+jobs:
+  spellcheck:
+    permissions:
+      contents: read
+    uses: 9renpoto/.github/.github/workflows/typos.yml@fc3d6931acd616c366f28b438bda3dba8b28198a
