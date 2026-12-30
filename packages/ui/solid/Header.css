@@ -1,0 +1,5 @@
+@media (width < 768px) {
+  nav[data-menu-open="false"] {
+    display: none;
+  }
+}

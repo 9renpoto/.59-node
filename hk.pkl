@@ -1,1 +1,17 @@
 amends "package://github.com/jdx/hk/releases/download/v2.7.1/hk@2.7.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.7.1/hk@2.7.1#/Builtins.pkl"
+
+skip_steps = List("biome")
+
+steps {
+  ["oxfmt"] = (Builtins.oxfmt) {
+    glob = "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc}"
+    check_diff = null
+    check = "node_modules/.bin/oxfmt --check --no-error-on-unmatched-pattern {{ files }}"
+    fix = "node_modules/.bin/oxfmt --write --no-error-on-unmatched-pattern {{ files }}"
+  }
+  ["oxlint"] {
+    glob = "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"
+    check = "node_modules/.bin/oxlint {{ files }}"
+  }
+}

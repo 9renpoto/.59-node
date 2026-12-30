@@ -1,6 +1,6 @@
 ---
-import Header from "@app/ui/Header";
-import { LoginForm } from "@app/ui/LoginForm";
+import Header from "@app/ui/solid/Header";
+import { LoginForm } from "@app/ui/solid/LoginForm";
 import TwindSetup from "../components/TwindSetup.astro";
 ---
 
@@ -14,7 +14,7 @@ import TwindSetup from "../components/TwindSetup.astro";
     <TwindSetup />
   </head>
   <body class="bg-gray-100">
-    <Header active="Login" />
+    <Header client:load active="Login" />
     <div class="flex items-center justify-center min-h-screen">
       <LoginForm client:load />
     </div>
