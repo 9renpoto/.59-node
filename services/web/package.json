@@ -29,6 +29,6 @@
     "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",
     "vitest": "^5.1.2",
-    "wrangler": "^4.115.0"
+    "wrangler": "^4.177.0"
   }
 }
