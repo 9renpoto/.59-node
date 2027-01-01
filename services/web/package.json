@@ -26,9 +26,9 @@
     "@astrojs/cloudflare": "^14.4.9",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.115.0"
   }
 }
